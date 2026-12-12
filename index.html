@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gupta Ji Baker's | Freshly Baked Celebration Cakes — Barra 7, Kanpur</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['Georgia', 'Cambria', 'Times New Roman', 'Times', 'serif'],
+          },
+          colors: {
+            bakery: {
+              cream: '#FFFDF9',
+              warm: '#F6ECE0',
+              choco: '#3B1E12',
+              chocoLight: '#5D4037',
+              gold: '#F59E0B',
+              goldDark: '#B45309',
+              berry: '#B91C1C',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFDF9;
+      color: #3B1E12;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .bakery-dots {
+      background-image: radial-gradient(#F59E0B 0.65px, transparent 0.65px), radial-gradient(#F59E0B 0.65px, #FFFDF9 0.65px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      background-color: #FFFDF9;
+    }
+    .weight-radio:checked + .weight-pill {
+      background-color: #3B1E12 !important;
+      color: #FDE68A !important;
+      border-color: #3B1E12 !important;
+      box-shadow: 0 4px 10px -2px rgba(59, 30, 18, 0.3);
+    }
+    .weight-radio:checked + .weight-pill .pill-sub {
+      color: #FCD34D !important;
+    }
+    .secret-logo-trigger {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-amber-200 selection:text-bakery-choco">
+
+  <!-- =====================================================================
+       BAKERY DEFAULT DATA CONFIGURATION (Self-contained & HTML Exportable)
+       ===================================================================== -->
+  <script id="bakery-default-config">
+    window.INITIAL_LOGO_DATA = "https://lh3.googleusercontent.com/d/1D3Ro9ETKNLsKjFKd0H7PCOyFYOgtpdf8";
+    window.LOGO_FALLBACK_URL = "https://drive.google.com/thumbnail?id=1D3Ro9ETKNLsKjFKd0H7PCOyFYOgtpdf8&sz=w1000";
+    window.INITIAL_CAKES = [
+      {
+        id: "cake-1",
+        name: "Chocolate Cake",
+        category: "Standard",
+        description: "Rich Dutch chocolate sponge layered with silky dark chocolate ganache, chocolate curls, and glazed cherries.",
+        ingredients: "Dutch Cocoa, Fresh Dairy Cream, Moist Chocolate Sponge, Dark Chocolate Curls",
+        imageUrl: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=640&q=80",
+        price500g: 250,
+        price1kg: 500,
+        inStock: true,
+        badge: "Bestseller",
+        iconType: "chocolate"
+      },
+      {
+        id: "cake-2",
+        name: "Butterscotch Cake",
+        category: "Standard",
+        description: "Moist vanilla sponge with crunchy caramelized butterscotch praline nuts, whipped cream, and golden caramel drip.",
+        ingredients: "Caramelized Butterscotch Praline, Vanilla Sponge, Fresh Whipped Cream, Caramel Glaze",
+        imageUrl: "https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=640&q=80",
+        price500g: 250,
+        price1kg: 500,
+        inStock: true,
+        badge: "Crunchy",
+        iconType: "butterscotch"
+      },
+      {
+        id: "cake-3",
+        name: "Pineapple Cake",
+        category: "Standard",
+        description: "Bright golden-yellow tropical pineapple cream cake topped with whipped rosettes, cherry centers, and chocolate accents.",
+        ingredients: "Juicy Pineapple Compote, Soft Vanilla Sponge, Fresh Dairy Cream, Glazed Cherries",
+        imageUrl: "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=640&q=80",
+        price500g: 250,
+        price1kg: 500,
+        inStock: true,
+        badge: "Fresh Special",
+        iconType: "pineapple"
+      },
+      {
+        id: "cake-4",
+        name: "Strawberry Cake",
+        category: "Standard",
+        description: "Soft vanilla sponge layered with fresh pink strawberry compote, whipped cream, and glazed red strawberries.",
+        ingredients: "Fresh Strawberry Compote, Fluffy Vanilla Sponge, Pink Whipped Cream, Glazed Berries",
+        imageUrl: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=640&q=80",
+        price500g: 250,
+        price1kg: 500,
+        inStock: true,
+        badge: "Sweet",
+        iconType: "strawberry"
+      },
+      {
+        id: "cake-5",
+        name: "Red Velvet Cake",
+        category: "Premium",
+        description: "Classic crimson velvet sponge with smooth white cream cheese frosting and ruby red velvet crumbs.",
+        ingredients: "Crimson Cocoa Velvet Sponge, Cream Cheese Frosting, Red Velvet Crumbs",
+        imageUrl: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=640&q=80",
+        price500g: 350,
+        price1kg: 700,
+        inStock: true,
+        badge: "Premium",
+        iconType: "redvelvet"
+      },
+      {
+        id: "cake-6",
+        name: "Dark Forest Cake",
+        category: "Premium",
+        description: "Intense dark chocolate sponge soaked in cherry syrup with rich dark chocolate shavings and cherries.",
+        ingredients: "Intense Dark Chocolate Sponge, Cherry Syrup, Dark Chocolate Shavings, Red Cherries",
+        imageUrl: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=640&q=80",
+        price500g: 350,
+        price1kg: 700,
+        inStock: true,
+        badge: "Rich Cocoa",
+        iconType: "darkforest"
+      },
+      {
+        id: "cake-7",
+        name: "Black Forest Cake",
+        category: "Premium",
+        description: "Traditional chocolate sponge layered with whipped vanilla cream swirls, tart cherries, and chocolate flakes.",
+        ingredients: "Chocolate Sponge, Whipped Vanilla Cream, Tart Cherries, Chocolate Flakes",
+        imageUrl: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=640&q=80",
+        price500g: 350,
+        price1kg: 700,
+        inStock: true,
+        badge: "Classic",
+        iconType: "blackforest"
+      }
+    ];
+    window.BAKERY_INITIAL_SETTINGS = {
+      storeName: "Gupta Ji Baker's",
+      tagline: "Freshly Baked, Made with Love",
+      whatsappNumber: "919696359060",
+      address: "EWS 265 A Block, Barra 7, Kanpur - 208027",
+      fssai: "22726663000389",
+      ownerPin: "manglamg212@gmail.com",
+      deliveryCharge: 0
+    };
+  </script>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] pointer-events-none flex flex-col items-center gap-2 w-11/12 max-w-sm"></div>
+
+  <!-- =====================================================================
+       STICKY TOP HEADER (Real Google Drive Logo + Name + Live Cart Button)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-bakery-choco text-amber-50 shadow-lg border-b-2 border-bakery-gold">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Real Brand Logo -->
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-0.5 shadow-md ring-2 ring-bakery-gold flex-shrink-0 overflow-hidden brand-emblem-slot">
+          <img
+            src="https://lh3.googleusercontent.com/d/1D3Ro9ETKNLsKjFKd0H7PCOyFYOgtpdf8"
+            alt="Gupta Ji Baker's Logo"
+            onerror="handleLogoLoadError(this)"
+            class="w-full h-full object-cover rounded-full"
+          />
+        </div>
+        <div class="min-w-0">
+          <h1 id="header-store-name" class="font-serif text-base sm:text-xl font-bold tracking-wide text-amber-300 leading-tight truncate">
+            Gupta Ji Baker's
+          </h1>
+          <p id="header-tagline" class="text-[11px] sm:text-xs text-amber-100/90 truncate">
+            &#9829; Freshly Baked, Made with Love
+          </p>
+        </div>
+      </div>
+
+      <!-- Sticky Cart Button -->
+      <button type="button" onclick="openCartModal()" class="relative px-3.5 sm:px-4 py-2.5 rounded-xl bg-bakery-gold hover:bg-amber-400 text-bakery-choco font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-md transition active:scale-95 flex-shrink-0">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zM7.17 14.75l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0020 4H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 15.37 5.48 17 7 17h12v-2H7.42c-.14 0-.25-.11-.25-.25z"/></svg>
+        <span>Cart</span>
+        <span id="header-cart-count" class="bg-bakery-choco text-amber-200 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+        <span id="header-cart-total" class="font-extrabold text-bakery-choco border-l border-bakery-choco/25 pl-2">₹0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HERO BANNER WITH PROMINENT BRAND LOGO
+       ===================================================================== -->
+  <section class="bakery-dots border-b border-amber-200/80">
+    <div class="max-w-5xl mx-auto px-4 py-5 sm:py-7">
+      <div class="bg-gradient-to-br from-bakery-choco via-[#4E2A1A] to-[#261108] rounded-3xl p-5 sm:p-7 text-amber-50 shadow-xl border border-amber-500/30">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 max-w-2xl">
+            <!-- Hero Real Brand Logo -->
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white p-1 shadow-xl ring-4 ring-bakery-gold/80 flex-shrink-0 overflow-hidden brand-emblem-slot">
+              <img
+                src="https://lh3.googleusercontent.com/d/1D3Ro9ETKNLsKjFKd0H7PCOyFYOgtpdf8"
+                alt="Gupta Ji Baker's Logo"
+                onerror="handleLogoLoadError(this)"
+                class="w-full h-full object-cover rounded-full"
+              />
+            </div>
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                100% Eggless &bull; Freshly Baked on Order
+              </div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                Fresh Celebration Cakes in <span class="text-amber-300">Kanpur</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-amber-100/90 leading-relaxed">
+                Order directly from <strong class="text-amber-200">Gupta Ji Baker's</strong> (Barra 7, Kanpur). Choose <strong>500g, 1kg, or custom weights (1.5kg to 5kg)</strong> and confirm your order directly on WhatsApp!
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white/10 border border-amber-300/25 rounded-2xl p-4 md:w-72 flex-shrink-0 space-y-2.5">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-amber-300/80 font-semibold">&#128205; Bakery Location</p>
+              <p id="hero-address" class="text-xs text-white font-medium leading-snug mt-0.5">EWS 265 A Block, Barra 7, Kanpur - 208027</p>
+            </div>
+            <div class="border-t border-white/10 pt-2 flex items-center justify-between text-xs">
+              <span class="text-amber-200/80">Starting Price:</span>
+              <span id="hero-starting-price" class="font-bold text-base text-amber-300">₹250 (500g)</span>
+            </div>
+            <button type="button" onclick="document.getElementById('menu-section').scrollIntoView({behavior:'smooth'})" class="block w-full text-center py-2.5 px-4 rounded-xl bg-bakery-gold hover:bg-amber-400 text-bakery-choco font-extrabold text-xs sm:text-sm shadow transition">
+              Choose Your Cake &darr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       UNIFIED CAKE MENU (ALL 7 CAKES + INSTANT FILTER PILLS)
+       ===================================================================== -->
+  <main id="menu-section" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8">
+
+    <!-- Filter Pills (All | Standard | Premium) + Search Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3.5 rounded-2xl shadow-xs border border-amber-200/80">
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+        <button type="button" onclick="setCategoryFilter('All')" id="filter-All" class="category-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-bakery-choco text-amber-100 transition whitespace-nowrap">
+          All (7)
+        </button>
+        <button type="button" onclick="setCategoryFilter('Standard')" id="filter-Standard" class="category-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-bakery-warm text-bakery-choco hover:bg-amber-200/60 transition whitespace-nowrap">
+          Standard (₹250+)
+        </button>
+        <button type="button" onclick="setCategoryFilter('Premium')" id="filter-Premium" class="category-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-bakery-warm text-bakery-choco hover:bg-amber-200/60 transition whitespace-nowrap">
+          Premium (₹350+)
+        </button>
+      </div>
+
+      <div class="relative w-full sm:w-64">
+        <input type="text" id="search-input" oninput="renderMenu()" placeholder="Search cake flavor (e.g. Pineapple)..." class="w-full pl-3.5 pr-3 py-2 rounded-xl bg-bakery-cream border border-amber-200 text-xs sm:text-sm text-bakery-choco focus:outline-none focus:border-bakery-gold" />
+      </div>
+    </div>
+
+    <!-- Single Unified Cake Grid -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-xl sm:text-2xl font-extrabold text-bakery-choco">
+          Our Fresh Celebration Cakes
+        </h3>
+        <span class="text-xs font-bold text-amber-900/75">Tap photo to zoom &amp; view details</span>
+      </div>
+
+      <div id="unified-cake-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- =====================================================================
+         CAKE KE BENEFITS SECTION
+         ===================================================================== -->
+    <section id="benefits-section" class="pt-4 space-y-5">
+      <div class="text-center max-w-2xl mx-auto space-y-1.5">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-bakery-goldDark bg-amber-100 px-3 py-1 rounded-full">
+          Pure Quality &amp; Freshness
+        </span>
+        <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-bakery-choco">
+          Why Choose Our Cakes? (Cake Ke Benefits)
+        </h3>
+        <p class="text-xs sm:text-sm text-amber-900/80">
+          Every celebration cake is baked fresh after your order with 100% pure vegetarian hygiene.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-amber-200/90 shadow-xs flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg font-bold flex-shrink-0">
+            &#127807;
+          </div>
+          <div>
+            <h4 class="font-bold text-sm sm:text-base text-bakery-choco">100% Eggless &amp; Pure Veg</h4>
+            <p class="text-xs text-amber-900/75 mt-1 leading-relaxed">
+              Dedicated pure-vegetarian baking so every member of your family can celebrate worry-free.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-amber-200/90 shadow-xs flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-amber-100 text-bakery-goldDark flex items-center justify-center text-lg font-bold flex-shrink-0">
+            &#128293;
+          </div>
+          <div>
+            <h4 class="font-bold text-sm sm:text-base text-bakery-choco">Freshly Baked on Order</h4>
+            <p class="text-xs text-amber-900/75 mt-1 leading-relaxed">
+              Zero stale or frozen stock—soft, moist sponges baked fresh right when you place your order.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-amber-200/90 shadow-xs flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg font-bold flex-shrink-0">
+            &#128737;
+          </div>
+          <div>
+            <h4 class="font-bold text-sm sm:text-base text-bakery-choco">FSSAI Certified Hygiene</h4>
+            <p class="text-xs text-amber-900/75 mt-1 leading-relaxed">
+              FSSAI Reg No: <span class="font-mono font-bold text-bakery-choco">22726663000389</span> with strict kitchen cleanliness and quality ingredients.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-amber-200/90 shadow-xs flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-lg font-bold flex-shrink-0">
+            &#127874;
+          </div>
+          <div>
+            <h4 class="font-bold text-sm sm:text-base text-bakery-choco">Premium Dairy Cream</h4>
+            <p class="text-xs text-amber-900/75 mt-1 leading-relaxed">
+              Light, silky whipped cream and rich cocoa/fruit fillings that melt smoothly in every bite.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-amber-200/90 shadow-xs flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-lg font-bold flex-shrink-0">
+            &#128666;
+          </div>
+          <div>
+            <h4 class="font-bold text-sm sm:text-base text-bakery-choco">Fast Delivery in Barra-7 &amp; Kanpur</h4>
+            <p class="text-xs text-amber-900/75 mt-1 leading-relaxed">
+              Careful doorstep delivery across Barra-7 and nearby Kanpur areas right on your celebration time.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-amber-200/90 shadow-xs flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center text-lg font-bold flex-shrink-0">
+            &#9997;
+          </div>
+          <div>
+            <h4 class="font-bold text-sm sm:text-base text-bakery-choco">Free Custom Cake Message</h4>
+            <p class="text-xs text-amber-900/75 mt-1 leading-relaxed">
+              Get any birthday, anniversary, or celebration name written on your cake free of cost.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FLOATING BOTTOM CART BAR (Visible ONLY when cart has 1+ items)
+       ===================================================================== -->
+  <div id="floating-cart-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-xl hidden">
+    <button type="button" onclick="openCartModal()" class="w-full bg-bakery-choco hover:bg-bakery-chocoLight text-white px-5 py-3.5 rounded-2xl shadow-2xl border-2 border-bakery-gold flex items-center justify-between transition active:scale-[0.99]">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-bakery-gold text-bakery-choco flex items-center justify-center font-extrabold text-sm" id="float-cart-qty">
+          0x
+        </div>
+        <div class="text-left">
+          <p class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">Cart Total</p>
+          <p class="text-base sm:text-lg font-extrabold text-white" id="float-cart-total">₹0</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 bg-[#25D366] text-white px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm shadow">
+        <span>View Cart &amp; Order</span>
+      </div>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       FOOTER WITH REAL LOGO, FSSAI, ADDRESS, WHATSAPP & OWNER EDIT MODE
+       ===================================================================== -->
+  <footer class="bg-bakery-choco text-amber-100/85 border-t-4 border-bakery-gold mt-12 pb-24 sm:pb-10">
+    <div class="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm">
+      <div class="space-y-2.5">
+        <div class="flex items-center gap-3">
+          <div
+            id="footerSecretLogo"
+            onclick="handleSecretFooterLogoTap()"
+            class="w-14 h-14 rounded-full bg-white p-0.5 ring-2 ring-bakery-gold overflow-hidden flex-shrink-0 brand-emblem-slot secret-logo-trigger"
+          >
+            <img
+              src="https://lh3.googleusercontent.com/d/1D3Ro9ETKNLsKjFKd0H7PCOyFYOgtpdf8"
+              alt="Gupta Ji Baker's Logo"
+              draggable="false"
+              onerror="handleLogoLoadError(this)"
+              class="w-full h-full object-cover rounded-full pointer-events-none"
+            />
+          </div>
+          <h4 id="footer-store-name" class="font-serif text-lg font-bold text-amber-300">Gupta Ji Baker's</h4>
+        </div>
+        <p id="footer-tagline" class="text-xs text-amber-100/80">Freshly Baked, Made with Love. Custom celebration cakes made fresh to order in Kanpur.</p>
+        <p class="text-xs text-emerald-300 font-semibold pt-1">
+          &#10003; FSSAI Reg No: <span id="footer-fssai" class="font-mono">22726663000389</span>
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h5 class="font-bold text-amber-300 uppercase tracking-wider text-xs">Visit &amp; Direct Order</h5>
+        <p class="text-xs">
+          &#128205; <span id="footer-address">EWS 265 A Block, Barra 7, Kanpur - 208027</span>
+        </p>
+        <p class="text-xs">
+          &#128241; WhatsApp Orders: <strong id="footer-whatsapp" class="text-white">+91 9696359060</strong>
+        </p>
+        <p class="text-xs">
+          &#128338; Open Daily: 9:00 AM – 10:30 PM
+        </p>
+      </div>
+
+      <div class="space-y-2 md:text-right flex flex-col justify-between">
+        <div>
+          <h5 class="font-bold text-amber-300 uppercase tracking-wider text-xs">100% Direct Bakery Store</h5>
+          <p class="text-xs text-amber-100/75 mt-1">Zero middleman commission. Freshly baked &amp; delivered straight from our kitchen to your celebration.</p>
+        </div>
+        <div class="pt-3">
+          <span class="text-[11px] text-amber-100/60">&copy; 2026 Gupta Ji Baker's &bull; Barra 7, Kanpur</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       1. CAKE IMAGE LIGHTBOX & DETAIL MODAL
+       ===================================================================== -->
+  <div id="cake-detail-modal" style="display: none;" class="fixed inset-0 bg-black/75 z-50 items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border-2 border-bakery-gold flex flex-col max-h-[92vh]">
+      <div class="relative bg-bakery-cream h-56 sm:h-64 flex items-center justify-center border-b border-amber-200 overflow-hidden">
+        <div id="detail-image-container" class="w-full h-full flex items-center justify-center"></div>
+        <button type="button" onclick="closeCakeDetailModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-bakery-choco/85 hover:bg-bakery-choco text-amber-200 font-bold flex items-center justify-center shadow-lg transition">
+          &#10005;
+        </button>
+        <span id="detail-category-badge" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-bakery-choco text-amber-200 text-xs font-bold shadow">
+          Standard Flavor
+        </span>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h3 id="detail-cake-name" class="font-serif text-xl sm:text-2xl font-extrabold text-bakery-choco">Pineapple Cake</h3>
+            <p class="text-xs text-emerald-700 font-semibold flex items-center gap-1.5 mt-0.5">
+              <span class="w-3.5 h-3.5 rounded-xs border border-emerald-600 inline-flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span></span>
+              100% Eggless &bull; Freshly Baked
+            </p>
+          </div>
+          <span id="detail-stock-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">In Stock</span>
+        </div>
+
+        <p id="detail-cake-desc" class="text-xs sm:text-sm text-amber-950/85 leading-relaxed"></p>
+
+        <div class="bg-bakery-cream rounded-2xl p-3 border border-amber-200/80">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-amber-900/70 mb-1">Ingredients &amp; Freshness Notes</p>
+          <p id="detail-cake-ingredients" class="text-xs text-bakery-choco font-medium"></p>
+        </div>
+
+        <!-- Weight Selector (500g / 1kg / Other) -->
+        <div class="space-y-2.5">
+          <label class="block text-xs font-bold uppercase tracking-wider text-amber-900/75">Select Weight</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="detail-weight" value="500g" checked onchange="onDetailWeightChange()" class="weight-radio sr-only" />
+              <div class="weight-pill p-2.5 rounded-xl border-2 border-amber-300 bg-bakery-cream text-bakery-choco flex flex-col items-center justify-center text-xs font-bold transition">
+                <span>500g</span>
+                <span id="detail-price-500" class="pill-sub text-[11px] text-amber-900">₹250</span>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="detail-weight" value="1kg" onchange="onDetailWeightChange()" class="weight-radio sr-only" />
+              <div class="weight-pill p-2.5 rounded-xl border-2 border-amber-300 bg-bakery-cream text-bakery-choco flex flex-col items-center justify-center text-xs font-bold transition">
+                <span>1kg</span>
+                <span id="detail-price-1kg" class="pill-sub text-[11px] text-amber-900">₹500</span>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="detail-weight" value="other" onchange="onDetailWeightChange()" class="weight-radio sr-only" />
+              <div class="weight-pill p-2.5 rounded-xl border-2 border-amber-300 bg-bakery-cream text-bakery-choco flex flex-col items-center justify-center text-xs font-bold transition">
+                <span>Other</span>
+                <span class="pill-sub text-[11px] text-amber-900">1.5kg–5kg</span>
+              </div>
+            </label>
+          </div>
+
+          <div id="detail-custom-weight-box" style="display: none;" class="bg-amber-50 border border-amber-300 rounded-2xl p-3 space-y-2">
+            <span class="block text-xs font-bold text-bakery-choco">Choose Custom Weight:</span>
+            <div id="detail-custom-pills" class="grid grid-cols-3 gap-1.5"></div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-bakery-choco mb-1">Message on Cake (Optional)</label>
+          <input type="text" id="detail-cake-msg" placeholder="e.g. Happy Birthday Aarav!" class="w-full px-3.5 py-2.5 rounded-xl bg-bakery-cream border border-amber-200 text-xs sm:text-sm text-bakery-choco focus:outline-none focus:border-bakery-gold" />
+        </div>
+
+        <button type="button" id="detail-add-btn" onclick="addFromDetailModal()" class="w-full py-3.5 px-5 rounded-2xl bg-bakery-gold hover:bg-amber-400 text-bakery-choco font-extrabold text-sm sm:text-base flex items-center justify-between shadow-md transition active:scale-[0.98]">
+          <span>Add to Basket</span>
+          <span id="detail-btn-price" class="bg-bakery-choco/15 px-3 py-0.5 rounded-lg font-extrabold">₹250</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. CART DRAWER & DIRECT WHATSAPP ORDER MODAL (confirmOrder)
+       ===================================================================== -->
+  <div id="cart-modal" style="display: none;" class="fixed inset-0 bg-black/70 z-50 items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-bakery-cream w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border-2 border-bakery-gold flex flex-col max-h-[92vh] overflow-hidden">
+      <div class="bg-bakery-choco text-amber-50 px-5 py-4 flex items-center justify-between border-b-2 border-bakery-gold">
+        <div class="flex items-center gap-2.5">
+          <h3 class="font-serif text-lg font-bold text-amber-200">&#128722; Your Cake Basket</h3>
+        </div>
+        <button type="button" onclick="closeCartModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-amber-200 font-bold">
+          &#10005;
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
+        <div id="empty-cart-view" class="text-center py-10 space-y-3">
+          <div class="w-16 h-16 rounded-full bg-amber-100 text-bakery-gold mx-auto flex items-center justify-center text-3xl">
+            &#127874;
+          </div>
+          <h4 class="font-serif text-lg font-bold text-bakery-choco">Your cart is empty (₹0)</h4>
+          <p class="text-xs text-amber-900/75 max-w-xs mx-auto">Select any cake flavor, choose 500g, 1kg, or custom weight (1.5kg–5kg), and add it to your basket!</p>
+          <button type="button" onclick="closeCartModal()" class="px-5 py-2.5 rounded-xl bg-bakery-choco text-amber-200 text-xs font-bold">
+            Browse Cake Menu
+          </button>
+        </div>
+
+        <div id="active-cart-view" style="display: none;" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-900/75">Selected Cakes</span>
+            <button type="button" onclick="clearCart()" class="text-xs text-rose-700 hover:underline font-bold">Clear All</button>
+          </div>
+
+          <div id="cart-items-list" class="space-y-2.5"></div>
+
+          <div class="bg-white rounded-2xl p-4 border border-amber-200 space-y-2 text-xs sm:text-sm">
+            <div class="flex justify-between text-amber-900/80">
+              <span>Items Subtotal</span>
+              <span id="bill-subtotal" class="font-bold text-bakery-choco">₹0</span>
+            </div>
+            <div class="flex justify-between text-emerald-700">
+              <span>Kanpur Local Delivery</span>
+              <span id="bill-delivery" class="font-bold">FREE</span>
+            </div>
+            <div class="border-t border-dashed border-amber-300 pt-2 flex justify-between text-base font-extrabold text-bakery-choco">
+              <span>Total Bill</span>
+              <span id="bill-total">₹0</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-amber-200 space-y-3">
+            <h4 class="font-bold text-sm text-bakery-choco">&#128205; Delivery Details (Kanpur)</h4>
+            <div>
+              <label class="block text-xs font-bold text-bakery-choco mb-1">Full Name *</label>
+              <input type="text" id="cust-name" placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl bg-bakery-cream border border-amber-200 text-xs sm:text-sm text-bakery-choco focus:outline-none focus:border-bakery-gold" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-bold text-bakery-choco">10-Digit Mobile Number *</label>
+                <span id="phone-digit-counter" class="text-[11px] font-mono font-bold text-amber-800/80 bg-amber-100 px-2 py-0.5 rounded-full">0/10</span>
+              </div>
+              <input
+                type="tel"
+                inputmode="numeric"
+                maxlength="10"
+                id="cust-phone"
+                placeholder="Enter 10-digit mobile number"
+                oninput="handlePhoneMeterInput(this)"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-bakery-cream border border-amber-200 text-xs sm:text-sm font-mono font-bold tracking-wider text-bakery-choco focus:outline-none focus:border-bakery-gold"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-bakery-choco mb-1">Kanpur Delivery Address *</label>
+              <textarea id="cust-address" rows="2" placeholder="Barra 7, Kanpur - 208027" class="w-full px-3.5 py-2 rounded-xl bg-bakery-cream border border-amber-200 text-xs sm:text-sm text-bakery-choco focus:outline-none focus:border-bakery-gold"></textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-bakery-choco mb-1">Delivery Date &amp; Time</label>
+                <input type="text" id="cust-delivery-slot" placeholder="e.g. Today, 7:30 PM" class="w-full px-3 py-2 rounded-xl bg-bakery-cream border border-amber-200 text-xs sm:text-sm text-bakery-choco focus:outline-none focus:border-bakery-gold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-bakery-choco mb-1">Message on Cake (Optional)</label>
+                <input type="text" id="cust-cake-note" placeholder="e.g. Happy Birthday!" class="w-full px-3 py-2 rounded-xl bg-bakery-cream border border-amber-200 text-xs sm:text-sm text-bakery-choco focus:outline-none focus:border-bakery-gold" />
+              </div>
+            </div>
+          </div>
+
+          <div id="whatsapp-ready-banner" style="display: none;" class="bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-4 space-y-2.5 shadow-xs">
+            <div class="flex items-start gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
+                &#10003;
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-xs sm:text-sm font-extrabold text-emerald-950">
+                  Order <span id="generated-order-id-label" class="font-mono text-emerald-700">#GJB-2026-0000</span> Ready!
+                </p>
+                <p class="text-[11px] text-emerald-900/85 mt-0.5 leading-relaxed">
+                  Opening WhatsApp (<strong class="font-mono">+91 9696359060</strong>). If it didn't open automatically, tap below:
+                </p>
+              </div>
+            </div>
+            <a id="direct-whatsapp-anchor" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow transition">
+              <span>Open WhatsApp &amp; Send Order</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div id="cart-footer-cta" style="display: none;" class="p-4 bg-white border-t border-amber-200">
+        <button type="button" onclick="confirmOrder()" class="w-full py-3.5 px-5 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2.5 transition active:scale-[0.98] cursor-pointer">
+          <span>Confirm &amp; Order on WhatsApp</span>
+        </button>
+        <p class="text-[11px] text-center text-amber-900/70 mt-2">
+          Sends your Order ID &amp; full cake details directly to <strong>+91 9696359060</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       3. OWNER PIN / PASSWORD UNLOCK MODAL
+       ===================================================================== -->
+  <div id="owner-pin-modal" style="display: none;" class="fixed inset-0 bg-black/75 z-50 items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-bakery-gold space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-lg font-bold text-bakery-choco">&#128273; Owner Edit Mode</h3>
+          <p class="text-[11px] text-amber-800/75">Gupta Ji Baker's Admin Verification</p>
+        </div>
+        <button type="button" onclick="closeOwnerPinModal()" class="text-amber-900/60 hover:text-bakery-choco p-1 font-bold">
+          &#10005;
+        </button>
+      </div>
+
+      <p class="text-xs text-amber-900/80 leading-relaxed">
+        Enter your Owner Password to update Bakery Logo, cake photos, prices, add new cakes, and download your standalone <code>index.html</code> file for customers.
+      </p>
+
+      <div>
+        <input type="password" id="owner-pin-input" placeholder="Enter Owner Password" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyOwnerPin();}" class="w-full px-4 py-3 rounded-xl bg-bakery-cream border border-amber-300 text-center text-sm font-bold text-bakery-choco focus:outline-none focus:border-bakery-gold" />
+      </div>
+
+      <div class="flex gap-2.5">
+        <button type="button" onclick="closeOwnerPinModal()" class="flex-1 py-2.5 rounded-xl bg-amber-100 text-bakery-choco font-bold text-xs sm:text-sm">
+          Cancel
+        </button>
+        <button type="button" onclick="verifyOwnerPin()" class="flex-1 py-2.5 rounded-xl bg-bakery-choco text-amber-200 font-bold text-xs sm:text-sm shadow">
+          Unlock Admin
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. OWNER ADMIN DASHBOARD MODAL
+       ===================================================================== -->
+  <div id="owner-dashboard-modal" style="display: none;" class="fixed inset-0 bg-black/80 z-50 flex-col">
+    <div class="bg-bakery-cream w-full h-full max-w-4xl mx-auto md:my-4 md:h-[calc(100%-2rem)] md:rounded-3xl shadow-2xl border-2 border-bakery-gold flex flex-col overflow-hidden">
+      <div class="bg-bakery-choco text-amber-50 px-5 py-4 flex items-center justify-between border-b-2 border-bakery-gold">
+        <div>
+          <h3 class="font-serif text-lg font-bold text-amber-200">&#128081; Owner Edit Mode — Control Panel</h3>
+          <p class="text-[11px] text-amber-100/80">Manage Bakery Logo, Cake Photos, Prices &amp; Export Standalone HTML</p>
+        </div>
+        <button type="button" onclick="closeOwnerDashboard()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 text-xs font-bold">
+          &#10005; Close
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+        <div class="bg-gradient-to-r from-emerald-900 to-emerald-800 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow">
+          <div class="space-y-1">
+            <h4 class="font-bold text-sm sm:text-base text-emerald-200">
+              &#128190; Permanent Customer Link Export (index.html)
+            </h4>
+            <p class="text-xs text-emerald-100/90 leading-relaxed">
+              After editing prices, adding cakes, or uploading new photos below, tap <strong>Download Updated HTML</strong> so your changes stay permanently embedded for every customer!
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <button type="button" onclick="saveAppData(); showToast('All changes saved in browser!', 'success');" class="px-4 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs whitespace-nowrap transition">
+              Save in Browser
+            </button>
+            <button type="button" onclick="downloadUpdatedHtmlFile()" class="px-4 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-bakery-choco font-extrabold text-xs sm:text-sm whitespace-nowrap shadow-md transition">
+              Download Updated HTML
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. Bakery Brand Logo Settings -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-bakery-gold space-y-4 shadow-xs">
+          <div class="border-b border-amber-100 pb-2.5">
+            <h4 class="font-serif text-lg font-bold text-bakery-choco">
+              1. Bakery Brand Logo (Gupta Ji Baker's)
+            </h4>
+            <p class="text-[11px] text-amber-900/75">Currently displaying your official Gupta Ji Baker's logo. You can also upload a new logo or paste an image URL.</p>
+          </div>
+
+          <div class="bg-bakery-cream rounded-2xl p-4 border border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-20 h-20 rounded-full bg-white p-0.5 ring-4 ring-bakery-gold overflow-hidden flex-shrink-0 brand-emblem-slot shadow"></div>
+              <div class="space-y-1.5">
+                <p id="logo-status-badge" class="text-xs font-extrabold text-bakery-choco">Official Gupta Ji Baker's Logo Active</p>
+                <input type="url" id="admin-logo-url" placeholder="Or paste image URL..." onchange="updateLogoFromUrl(this.value)" class="w-full sm:w-64 px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-[11px] font-mono text-bakery-choco" />
+              </div>
+            </div>
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+              <label class="flex-1 sm:flex-initial text-center px-4 py-3 rounded-xl bg-bakery-gold hover:bg-amber-400 text-bakery-choco font-extrabold text-xs sm:text-sm cursor-pointer shadow">
+                &#128247; Upload New Logo
+                <input type="file" accept="image/*" onchange="uploadBrandLogo(this)" class="hidden" />
+              </label>
+              <button type="button" onclick="resetBrandLogo()" class="px-3 py-3 rounded-xl bg-white border border-amber-300 text-xs font-bold text-amber-900 hover:bg-amber-50">
+                Restore Drive Logo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Add New Cake (Pre-Filled Ready-to-Use Bakery Template) -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200 space-y-4 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-2.5">
+            <div>
+              <h4 class="font-serif text-lg font-bold text-bakery-choco">
+                2. Add New Cake (Pre-Filled Template)
+              </h4>
+              <p class="text-[11px] text-amber-900/75">Description, Ingredients &amp; Base Rates are pre-filled! Just enter Cake Name, upload photo &amp; tap Add.</p>
+            </div>
+            <button type="button" onclick="applyNewCakeTemplateDefaults(true)" class="text-xs px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-bakery-choco font-bold">
+              Refill Template
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3 text-xs sm:text-sm">
+            <div class="md:col-span-2">
+              <label class="block font-bold text-bakery-choco mb-1">Cake Name *</label>
+              <input type="text" id="new-cake-name" placeholder="e.g. Choco Truffle / Mango Cake" class="w-full px-3 py-2.5 rounded-xl bg-bakery-cream border-2 border-amber-300 font-bold text-bakery-choco focus:outline-none focus:border-bakery-gold" />
+            </div>
+            <div>
+              <label class="block font-bold text-bakery-choco mb-1">Category</label>
+              <select id="new-cake-category" onchange="onNewTemplateCategoryChange(this.value)" class="w-full px-3 py-2.5 rounded-xl bg-bakery-cream border border-amber-200 font-bold text-bakery-choco">
+                <option value="Standard" selected>Standard</option>
+                <option value="Premium">Premium</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-bakery-choco mb-1">500g Price (₹) *</label>
+              <input type="number" id="new-cake-500" value="250" class="w-full px-3 py-2.5 rounded-xl bg-bakery-cream border border-amber-200 font-bold text-bakery-choco" />
+            </div>
+            <div>
+              <label class="block font-bold text-bakery-choco mb-1">1kg Price (₹) *</label>
+              <input type="number" id="new-cake-1kg" value="500" class="w-full px-3 py-2.5 rounded-xl bg-bakery-cream border border-amber-200 font-bold text-bakery-choco" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div>
+              <label class="block text-[11px] font-bold text-amber-900/75 mb-1">Pre-Filled Description (Editable)</label>
+              <input type="text" id="new-cake-desc" value="Freshly baked soft sponge layered with rich whipped cream and handcrafted toppings." class="w-full px-3.5 py-2 rounded-xl bg-bakery-cream border border-amber-200 text-bakery-choco" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-amber-900/75 mb-1">Pre-Filled Ingredients (Editable)</label>
+              <input type="text" id="new-cake-ingredients" value="100% Eggless Sponge, Fresh Dairy Cream, Sugar Syrup, Vanilla Extract" class="w-full px-3.5 py-2 rounded-xl bg-bakery-cream border border-amber-200 text-bakery-choco" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center text-xs">
+            <div class="sm:col-span-5">
+              <label class="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-amber-100 border border-dashed border-amber-500 cursor-pointer hover:bg-amber-200 font-extrabold text-bakery-choco">
+                <span>&#128247;</span>
+                <span id="new-cake-file-label" class="truncate">Choose Photo from Phone Gallery</span>
+                <input type="file" id="new-cake-file" accept="image/*" onchange="handleNewCakeImageUpload(this)" class="hidden" />
+              </label>
+            </div>
+            <div class="sm:col-span-4">
+              <input type="url" id="new-cake-url" placeholder="Or paste image URL (optional)..." class="w-full px-3 py-2.5 rounded-xl bg-bakery-cream border border-amber-200 text-bakery-choco" />
+            </div>
+            <div class="sm:col-span-3">
+              <button type="button" onclick="addNewCakeItem()" class="w-full py-2.5 px-4 rounded-xl bg-bakery-choco hover:bg-bakery-chocoLight text-amber-200 font-extrabold text-xs sm:text-sm shadow transition">
+                + Add Cake to Menu
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Edit Existing Cakes -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200 space-y-4">
+          <div class="flex items-center justify-between border-b border-amber-100 pb-2.5">
+            <h4 class="font-serif text-lg font-bold text-bakery-choco">3. Edit Existing Cakes, Photos &amp; Prices</h4>
+            <button type="button" onclick="resetToDefaultData()" class="text-xs text-rose-700 hover:underline font-bold">
+              Reset Defaults
+            </button>
+          </div>
+          <div id="admin-menu-list" class="space-y-3.5"></div>
+        </div>
+
+        <!-- 4. WhatsApp & Store Details -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200 space-y-4">
+          <div class="flex items-center justify-between border-b border-amber-100 pb-2.5">
+            <h4 class="font-serif text-lg font-bold text-bakery-choco">4. WhatsApp &amp; Store Details</h4>
+            <button type="button" onclick="saveStoreSettings()" class="px-4 py-2 rounded-xl bg-bakery-choco hover:bg-bakery-chocoLight text-amber-200 text-xs font-bold shadow">
+              Save Settings
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div>
+              <label class="block font-bold text-bakery-choco mb-1">WhatsApp Order Number (with 91)</label>
+              <input type="text" id="admin-whatsapp" placeholder="919696359060" class="w-full px-3.5 py-2.5 rounded-xl bg-bakery-cream border border-amber-200 font-mono text-bakery-choco" />
+            </div>
+            <div>
+              <label class="block font-bold text-bakery-choco mb-1">Owner Password / PIN</label>
+              <input type="text" id="admin-pin" class="w-full px-3.5 py-2.5 rounded-xl bg-bakery-cream border border-amber-200 font-mono font-bold text-bakery-choco" />
+            </div>
+            <div>
+              <label class="block font-bold text-bakery-choco mb-1">Bakery Tagline</label>
+              <input type="text" id="admin-tagline" class="w-full px-3.5 py-2.5 rounded-xl bg-bakery-cream border border-amber-200 text-bakery-choco" />
+            </div>
+            <div>
+              <label class="block font-bold text-bakery-choco mb-1">Bakery Address</label>
+              <input type="text" id="admin-address" class="w-full px-3.5 py-2.5 rounded-xl bg-bakery-cream border border-amber-200 text-bakery-choco" />
+            </div>
+            <div>
+              <label class="block font-bold text-bakery-choco mb-1">Delivery Fee (₹)</label>
+              <input type="number" id="admin-delivery" min="0" class="w-full px-3.5 py-2.5 rounded-xl bg-bakery-cream border border-amber-200 text-bakery-choco" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT
+       ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'gupta_ji_bakers_store_v12';
+    const DEFAULT_DRIVE_LOGO = 'https://lh3.googleusercontent.com/d/1D3Ro9ETKNLsKjFKd0H7PCOyFYOgtpdf8';
+    const DRIVE_THUMBNAIL_FALLBACK = 'https://drive.google.com/thumbnail?id=1D3Ro9ETKNLsKjFKd0H7PCOyFYOgtpdf8&sz=w1000';
+    const CUSTOM_KG_OPTIONS = [1.5, 2, 2.5, 3, 4, 5];
+
+    let appData = null;
+    let cart = [];
+    let currentFilter = 'All';
+    let cardWeightState = {};
+    let activeDetailCakeId = null;
+    let detailSelectedCustomKg = 1.5;
+    let pendingNewCakeBase64 = '';
+    let tapTimestamps = [];
+
+    // =====================================================================
+    // STEALTH 5-TAP SECRET OWNER UNLOCK (5 taps within 2000ms on footer logo)
+    // =====================================================================
+    function handleSecretFooterLogoTap() {
+      const now = Date.now();
+      tapTimestamps.push(now);
+      tapTimestamps = tapTimestamps.filter(ts => (now - ts) <= 2000);
+      if (tapTimestamps.length >= 5) {
+        tapTimestamps = [];
+        openOwnerPinModal();
+      }
+    }
+
+    // =====================================================================
+    // LOGO & FALLBACK HELPERS
+    // =====================================================================
+    function getOfflineMonogramSVG() {
+      return `
+        <svg viewBox="0 0 120 120" class="w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg" aria-label="Gupta Ji Baker's">
+          <circle cx="60" cy="60" r="56" fill="#3B1E12" stroke="#F59E0B" stroke-width="5"/>
+          <text x="60" y="54" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="24" fill="#FFFBEB">Gupta Ji</text>
+          <text x="60" y="80" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="24" fill="#FACC15">Baker's</text>
+        </svg>
+      `;
+    }
+
+    function handleLogoLoadError(imgEl) {
+      if (!imgEl.dataset.triedThumb) {
+        imgEl.dataset.triedThumb = '1';
+        imgEl.src = DRIVE_THUMBNAIL_FALLBACK;
+      } else if (imgEl.parentElement) {
+        imgEl.parentElement.innerHTML = getOfflineMonogramSVG();
+      }
+    }
+
+    function renderBrandEmblems() {
+      const activeLogoUrl = (appData?.settings?.logoDataUrl || window.INITIAL_LOGO_DATA || DEFAULT_DRIVE_LOGO).trim();
+      const statusBadge = document.getElementById('logo-status-badge');
+      const logoUrlInput = document.getElementById('admin-logo-url');
+
+      if (statusBadge) {
+        statusBadge.textContent = activeLogoUrl === DEFAULT_DRIVE_LOGO
+          ? 'Official Gupta Ji Baker\'s Google Drive Logo Active'
+          : 'Custom Logo Active (Embedded for HTML Export)';
+      }
+      if (logoUrlInput && !activeLogoUrl.startsWith('data:')) {
+        logoUrlInput.value = activeLogoUrl;
+      }
+
+      document.querySelectorAll('.brand-emblem-slot').forEach(slot => {
+        if (activeLogoUrl) {
+          slot.innerHTML = `<img src="${activeLogoUrl}" alt="Gupta Ji Baker's Logo" draggable="false" onerror="handleLogoLoadError(this)" class="w-full h-full object-cover rounded-full pointer-events-none" />`;
+        } else {
+          slot.innerHTML = getOfflineMonogramSVG();
+        }
+      });
+    }
+
+    // =====================================================================
+    // CLEAN INLINE SVG CAKE BACKUPS (IF OFFLINE OR BROKEN IMAGE URL)
+    // =====================================================================
+    function getCakeFallbackSVG(type) {
+      const palettes = {
+        chocolate:    { bg: '#2B140C', sponge: '#4A2516', cream: '#33180E', glaze: '#1C0B05', cherry: '#DC2626' },
+        butterscotch: { bg: '#FFF7ED', sponge: '#FDE68A', cream: '#FFFBEB', glaze: '#D97706', cherry: '#B45309' },
+        pineapple:    { bg: '#FEFCE8', sponge: '#FEF08A', cream: '#FFFFFF', glaze: '#FACC15', cherry: '#2563EB' },
+        strawberry:   { bg: '#FFF1F2', sponge: '#FECDD3', cream: '#FFE4E6', glaze: '#E11D48', cherry: '#9F1239' },
+        redvelvet:    { bg: '#450A0A', sponge: '#991B1B', cream: '#FFFFFF', glaze: '#DC2626', cherry: '#7F1D1D' },
+        darkforest:   { bg: '#1F100B', sponge: '#2D160E', cream: '#F5F5F4', glaze: '#0C0604', cherry: '#DC2626' },
+        blackforest:  { bg: '#27130C', sponge: '#3B1E12', cream: '#FFFFFF', glaze: '#1E0E08', cherry: '#E11D48' }
+      };
+      const p = palettes[type] || palettes.chocolate;
+      return `
+        <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="240" fill="${p.bg}"/>
+          <ellipse cx="120" cy="184" rx="84" ry="20" fill="#E5E7EB" opacity="0.9"/>
+          <path d="M52 120 L52 166 C52 180 188 180 188 166 L188 120 Z" fill="${p.sponge}"/>
+          <path d="M52 138 Q120 152 188 138 L188 148 Q120 162 52 148 Z" fill="${p.cream}"/>
+          <ellipse cx="120" cy="120" rx="68" ry="22" fill="${p.glaze}"/>
+          <path d="M52 120 C52 136 62 146 68 134 C74 124 82 150 90 136 C98 124 106 154 116 138 C126 124 134 152 144 136 C154 124 162 146 170 134 C178 124 188 136 188 120 Z" fill="${p.glaze}"/>
+          <circle cx="92" cy="112" r="8" fill="${p.cream}"/>
+          <circle cx="148" cy="112" r="8" fill="${p.cream}"/>
+          <circle cx="120" cy="108" r="10" fill="${p.cherry}"/>
+          <circle cx="117" cy="105" r="2.5" fill="#FFFFFF" opacity="0.8"/>
+        </svg>
+      `;
+    }
+
+    function renderCakePhotoHtml(cake, imgClass) {
+      if (cake.imageUrl && cake.imageUrl.trim()) {
+        return `<img src="${escapeHtml(cake.imageUrl.trim())}" alt="${escapeHtml(cake.name)}" loading="lazy" onerror="this.parentElement.innerHTML = getCakeFallbackSVG('${cake.iconType || 'chocolate'}')" class="${imgClass}" />`;
+      }
+      return getCakeFallbackSVG(cake.iconType || 'chocolate');
+    }
+
+    // =====================================================================
+    // INITIALIZATION & SETTINGS
+    // =====================================================================
+    function buildDefaultAppData() {
+      const settings = JSON.parse(JSON.stringify(window.BAKERY_INITIAL_SETTINGS || {}));
+      settings.logoDataUrl = (window.INITIAL_LOGO_DATA || DEFAULT_DRIVE_LOGO).trim();
+      const menu = JSON.parse(JSON.stringify(window.INITIAL_CAKES || []));
+      return { settings, menu };
+    }
+
+    function initApp() {
+      const embeddedDefaults = buildDefaultAppData();
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          appData = JSON.parse(saved);
+          if (!appData.settings) appData.settings = embeddedDefaults.settings;
+          if (!appData.menu || !Array.isArray(appData.menu)) appData.menu = embeddedDefaults.menu;
+          if (!appData.settings.logoDataUrl || !appData.settings.logoDataUrl.trim()) {
+            appData.settings.logoDataUrl = embeddedDefaults.settings.logoDataUrl;
+          }
+        } else {
+          appData = embeddedDefaults;
+        }
+      } catch (err) {
+        appData = embeddedDefaults;
+      }
+
+      renderBrandEmblems();
+      applySettingsToUI();
+      renderMenu();
+      updateCartUI();
+      applyNewCakeTemplateDefaults(false);
+    }
+
+    function saveAppData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        showToast('Storage full—use "Download Updated HTML" to save permanently.', 'error');
+      }
+    }
+
+    function applySettingsToUI() {
+      const s = appData.settings;
+      document.getElementById('header-store-name').textContent = s.storeName;
+      document.getElementById('header-tagline').innerHTML = '&#9829; ' + escapeHtml(s.tagline);
+      document.getElementById('footer-store-name').textContent = s.storeName;
+      document.getElementById('footer-tagline').textContent = `${s.tagline}. Custom celebration cakes made fresh to order in Kanpur.`;
+      document.getElementById('hero-address').textContent = s.address;
+      document.getElementById('footer-address').textContent = s.address;
+      document.getElementById('footer-fssai').textContent = s.fssai;
+
+      const cleanWa = (s.whatsappNumber || '919696359060').replace(/\D/g, '');
+      const displayWa = cleanWa.startsWith('91') && cleanWa.length === 12
+        ? `+91 ${cleanWa.slice(2)}`
+        : `+${cleanWa}`;
+      document.getElementById('footer-whatsapp').textContent = displayWa;
+
+      const availablePrices = appData.menu.map(c => Number(c.price500g)).filter(p => p > 0);
+      const minPrice = availablePrices.length ? Math.min(...availablePrices) : 250;
+      document.getElementById('hero-starting-price').textContent = `₹${minPrice} (500g)`;
+    }
+
+    function calculatePriceForWeight(cake, weightMode, customKg) {
+      const p500 = Number(cake.price500g) || 250;
+      const p1kg = Number(cake.price1kg) || (p500 * 2);
+      if (weightMode === '500g') return p500;
+      if (weightMode === '1kg') return p1kg;
+      const kg = Number(customKg) || 1.5;
+      return Math.round(p500 * (kg / 0.5));
+    }
+
+    // =====================================================================
+    // UNIFIED MENU RENDERING (ALL 7 CAKES + INSTANT PILLS)
+    // =====================================================================
+    function setCategoryFilter(category) {
+      currentFilter = category;
+      ['All', 'Standard', 'Premium'].forEach(cat => {
+        const btn = document.getElementById(`filter-${cat}`);
+        if (!btn) return;
+        if (cat === category) {
+          btn.className = 'category-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-bakery-choco text-amber-100 transition whitespace-nowrap';
+        } else {
+          btn.className = 'category-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-bakery-warm text-bakery-choco hover:bg-amber-200/60 transition whitespace-nowrap';
+        }
+      });
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const searchQuery = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+      const grid = document.getElementById('unified-cake-grid');
+
+      const allCount = appData.menu.length;
+      const allTab = document.getElementById('filter-All');
+      if (allTab) allTab.textContent = `All (${allCount})`;
+
+      const filteredCakes = appData.menu.filter(cake => {
+        const matchesCat = currentFilter === 'All' || cake.category === currentFilter;
+        const matchesSearch = !searchQuery ||
+          cake.name.toLowerCase().includes(searchQuery) ||
+          (cake.description && cake.description.toLowerCase().includes(searchQuery));
+        return matchesCat && matchesSearch;
+      });
+
+      if (!filteredCakes.length) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-8 text-center border border-amber-200 space-y-2">
+            <p class="font-serif text-lg font-bold text-bakery-choco">No matching cake flavors found</p>
+            <p class="text-xs text-amber-900/75">Try clearing your search or selecting "All" flavors.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filteredCakes.map(cake => buildCakeCardHtml(cake)).join('');
+    }
+
+    function buildCakeCardHtml(cake) {
+      if (!cardWeightState[cake.id]) {
+        cardWeightState[cake.id] = { mode: '500g', customKg: 1.5 };
+      }
+      const st = cardWeightState[cake.id];
+      const activePrice = calculatePriceForWeight(cake, st.mode, st.customKg);
+      const isOut = !cake.inStock;
+      const isPremium = cake.category === 'Premium';
+
+      const customSelectHtml = st.mode === 'other' ? `
+        <div class="mt-2 bg-amber-50 border border-amber-300 rounded-xl p-2 flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-bakery-choco">Custom Weight:</span>
+          <select onchange="selectCardCustomKg('${cake.id}', this.value)" class="px-2.5 py-1 rounded-lg bg-white border border-amber-400 text-xs font-extrabold text-bakery-choco focus:outline-none">
+            ${CUSTOM_KG_OPTIONS.map(kg => {
+              const p = calculatePriceForWeight(cake, 'other', kg);
+              return `<option value="${kg}" ${Number(st.customKg) === kg ? 'selected' : ''}>${kg} kg — ₹${p}</option>`;
+            }).join('')}
+          </select>
+        </div>
+      ` : '';
+
+      return `
+        <article class="bg-white rounded-3xl p-4 shadow-xs border ${isOut ? 'border-stone-200 opacity-75' : 'border-amber-200/90 hover:border-bakery-gold'} transition flex flex-col justify-between gap-3.5">
+          <div class="flex gap-3.5">
+            <!-- Clickable Cake Photo (Opens Lightbox & Details Modal) -->
+            <button type="button" onclick="openCakeDetailModal('${cake.id}')" class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-bakery-cream overflow-hidden flex-shrink-0 border border-amber-200/80 group cursor-pointer text-left">
+              <div class="w-full h-full group-hover:scale-105 transition duration-300">
+                ${renderCakePhotoHtml(cake, 'w-full h-full object-cover')}
+              </div>
+              <span class="absolute top-2 left-2 bg-white/95 p-1 rounded-md shadow-xs border border-emerald-600 flex items-center justify-center" title="100% Eggless">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              </span>
+              <span class="absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-bakery-choco/85 text-amber-200 text-xs flex items-center justify-center shadow">
+                &#128269;
+              </span>
+              ${isOut ? `<div class="absolute inset-0 bg-black/60 flex items-center justify-center"><span class="bg-rose-600 text-white text-[10px] font-bold uppercase px-2 py-1 rounded-md">Sold Out</span></div>` : ''}
+            </button>
+
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-1.5">
+                  <h4 onclick="openCakeDetailModal('${cake.id}')" class="font-serif font-bold text-base sm:text-lg text-bakery-choco leading-snug cursor-pointer hover:text-bakery-goldDark">
+                    ${escapeHtml(cake.name)}
+                  </h4>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0 ${isPremium ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-900'}">
+                    ${escapeHtml(cake.badge || cake.category)}
+                  </span>
+                </div>
+                <p class="text-xs text-amber-900/75 line-clamp-2 mt-1 leading-relaxed">${escapeHtml(cake.description)}</p>
+              </div>
+              <button type="button" onclick="openCakeDetailModal('${cake.id}')" class="self-start mt-1.5 text-[11px] font-bold text-bakery-goldDark hover:text-bakery-choco">
+                View Photo &amp; Details &rsaquo;
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline 500g / 1kg / Other Weight Buttons Right on the Cake Card -->
+          <div class="pt-2.5 border-t border-amber-100 space-y-2.5">
+            <div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="selectCardWeight('${cake.id}', '500g')" class="p-2 rounded-xl border-2 text-center transition ${st.mode === '500g' ? 'bg-bakery-choco text-amber-200 border-bakery-choco shadow-xs' : 'bg-bakery-cream text-bakery-choco border-amber-300 hover:bg-amber-100/70'}">
+                  <span class="block text-xs font-extrabold">500g</span>
+                  <span class="block text-[11px] font-bold ${st.mode === '500g' ? 'text-amber-300' : 'text-amber-900'}">₹${cake.price500g}</span>
+                </button>
+
+                <button type="button" onclick="selectCardWeight('${cake.id}', '1kg')" class="p-2 rounded-xl border-2 text-center transition ${st.mode === '1kg' ? 'bg-bakery-choco text-amber-200 border-bakery-choco shadow-xs' : 'bg-bakery-cream text-bakery-choco border-amber-300 hover:bg-amber-100/70'}">
+                  <span class="block text-xs font-extrabold">1kg</span>
+                  <span class="block text-[11px] font-bold ${st.mode === '1kg' ? 'text-amber-300' : 'text-amber-900'}">₹${cake.price1kg}</span>
+                </button>
+
+                <button type="button" onclick="selectCardWeight('${cake.id}', 'other')" class="p-2 rounded-xl border-2 text-center transition ${st.mode === 'other' ? 'bg-bakery-choco text-amber-200 border-bakery-choco shadow-xs' : 'bg-bakery-cream text-bakery-choco border-amber-300 hover:bg-amber-100/70'}">
+                  <span class="block text-xs font-extrabold">Other</span>
+                  <span class="block text-[11px] font-bold ${st.mode === 'other' ? 'text-amber-300' : 'text-amber-900'}">${st.mode === 'other' ? st.customKg + 'kg' : '1.5kg–5kg'}</span>
+                </button>
+              </div>
+              ${customSelectHtml}
+            </div>
+
+            <input type="text" id="msg-${cake.id}" placeholder="Name / Message on cake (optional)..." ${isOut ? 'disabled' : ''} class="w-full px-3 py-2 rounded-xl bg-bakery-cream border border-amber-200 text-xs text-bakery-choco placeholder:text-amber-900/45 focus:outline-none focus:border-bakery-gold" />
+
+            <button type="button" onclick="addToCartFromCard('${cake.id}')" ${isOut ? 'disabled' : ''} class="w-full py-2.5 px-4 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-between transition active:scale-[0.98] ${isOut ? 'bg-stone-200 text-stone-500 cursor-not-allowed' : 'bg-bakery-gold hover:bg-amber-400 text-bakery-choco shadow-xs'}">
+              <span>${isOut ? 'Currently Unavailable' : 'Add to Cart'}</span>
+              ${!isOut ? `<span class="bg-bakery-choco/15 px-2.5 py-0.5 rounded-lg font-extrabold">₹${activePrice}</span>` : ''}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function selectCardWeight(cakeId, mode) {
+      if (!cardWeightState[cakeId]) cardWeightState[cakeId] = { mode: '500g', customKg: 1.5 };
+      cardWeightState[cakeId].mode = mode;
+      renderMenu();
+    }
+
+    function selectCardCustomKg(cakeId, kgVal) {
+      if (!cardWeightState[cakeId]) cardWeightState[cakeId] = { mode: 'other', customKg: 1.5 };
+      cardWeightState[cakeId].mode = 'other';
+      cardWeightState[cakeId].customKg = Number(kgVal) || 1.5;
+      renderMenu();
+    }
+
+    // =====================================================================
+    // CAKE IMAGE LIGHTBOX & DETAIL MODAL
+    // =====================================================================
+    function openCakeDetailModal(cakeId) {
+      const cake = appData.menu.find(c => c.id === cakeId);
+      if (!cake) return;
+      activeDetailCakeId = cakeId;
+
+      const st = cardWeightState[cakeId] || { mode: '500g', customKg: 1.5 };
+      detailSelectedCustomKg = st.customKg || 1.5;
+
+      document.getElementById('detail-image-container').innerHTML = renderCakePhotoHtml(cake, 'w-full h-full object-cover');
+      document.getElementById('detail-category-badge').textContent = `${cake.category} Flavor`;
+      document.getElementById('detail-cake-name').textContent = cake.name;
+      document.getElementById('detail-cake-desc').textContent = cake.description;
+      document.getElementById('detail-cake-ingredients').textContent = cake.ingredients || 'Fresh Bakery Sponge, Whipped Dairy Cream, Natural Fruit & Cocoa Extracts';
+      document.getElementById('detail-price-500').textContent = `₹${cake.price500g}`;
+      document.getElementById('detail-price-1kg').textContent = `₹${cake.price1kg}`;
+
+      const stockBadge = document.getElementById('detail-stock-badge');
+      stockBadge.textContent = cake.inStock ? 'In Stock' : 'Sold Out';
+      stockBadge.className = cake.inStock
+        ? 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800'
+        : 'text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800';
+
+      const cardMsg = document.getElementById(`msg-${cake.id}`)?.value || '';
+      document.getElementById('detail-cake-msg').value = cardMsg;
+
+      const radios = document.querySelectorAll('input[name="detail-weight"]');
+      radios.forEach(r => { r.checked = (r.value === st.mode); });
+
+      renderDetailCustomPills(cake);
+      onDetailWeightChange();
+
+      const addBtn = document.getElementById('detail-add-btn');
+      addBtn.disabled = !cake.inStock;
+      addBtn.className = cake.inStock
+        ? 'w-full py-3.5 px-5 rounded-2xl bg-bakery-gold hover:bg-amber-400 text-bakery-choco font-extrabold text-sm sm:text-base flex items-center justify-between shadow-md transition active:scale-[0.98]'
+        : 'w-full py-3.5 px-5 rounded-2xl bg-stone-200 text-stone-500 font-extrabold text-sm sm:text-base flex items-center justify-between cursor-not-allowed';
+
+      const modal = document.getElementById('cake-detail-modal');
+      modal.style.display = 'flex';
+    }
+
+    function closeCakeDetailModal() {
+      document.getElementById('cake-detail-modal').style.display = 'none';
+      activeDetailCakeId = null;
+    }
+
+    function renderDetailCustomPills(cake) {
+      const container = document.getElementById('detail-custom-pills');
+      container.innerHTML = CUSTOM_KG_OPTIONS.map(kg => {
+        const price = calculatePriceForWeight(cake, 'other', kg);
+        const active = Number(detailSelectedCustomKg) === kg;
+        return `
+          <button type="button" onclick="selectDetailCustomKg(${kg})" class="py-2 px-2 rounded-xl border text-center transition ${active ? 'bg-bakery-choco text-amber-200 border-bakery-choco font-extrabold' : 'bg-white text-bakery-choco border-amber-300 font-semibold hover:bg-amber-100'}">
+            <span class="block text-xs">${kg} kg</span>
+            <span class="block text-[10px] ${active ? 'text-amber-300' : 'text-amber-800'}">₹${price}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDetailCustomKg(kg) {
+      detailSelectedCustomKg = kg;
+      const cake = appData.menu.find(c => c.id === activeDetailCakeId);
+      if (cake) {
+        renderDetailCustomPills(cake);
+        onDetailWeightChange();
+      }
+    }
+
+    function onDetailWeightChange() {
+      const cake = appData.menu.find(c => c.id === activeDetailCakeId);
+      if (!cake) return;
+      const mode = document.querySelector('input[name="detail-weight"]:checked')?.value || '500g';
+      const customBox = document.getElementById('detail-custom-weight-box');
+      customBox.style.display = (mode === 'other') ? 'block' : 'none';
+      const price = calculatePriceForWeight(cake, mode, detailSelectedCustomKg);
+      document.getElementById('detail-btn-price').textContent = `₹${price}`;
+    }
+
+    function addFromDetailModal() {
+      const cake = appData.menu.find(c => c.id === activeDetailCakeId);
+      if (!cake || !cake.inStock) return;
+      const mode = document.querySelector('input[name="detail-weight"]:checked')?.value || '500g';
+      const message = document.getElementById('detail-cake-msg').value.trim();
+      const weightLabel = mode === 'other' ? `${detailSelectedCustomKg} kg` : mode;
+      const unitPrice = calculatePriceForWeight(cake, mode, detailSelectedCustomKg);
+
+      pushItemToCart(cake, weightLabel, unitPrice, message);
+      closeCakeDetailModal();
+    }
+
+    // =====================================================================
+    // CART LOGIC
+    // =====================================================================
+    function addToCartFromCard(cakeId) {
+      const cake = appData.menu.find(c => c.id === cakeId);
+      if (!cake || !cake.inStock) return;
+      const st = cardWeightState[cakeId] || { mode: '500g', customKg: 1.5 };
+      const weightLabel = st.mode === 'other' ? `${st.customKg} kg` : st.mode;
+      const unitPrice = calculatePriceForWeight(cake, st.mode, st.customKg);
+      const msgInput = document.getElementById(`msg-${cake.id}`);
+      const cakeMessage = msgInput ? msgInput.value.trim() : '';
+
+      pushItemToCart(cake, weightLabel, unitPrice, cakeMessage);
+      if (msgInput) msgInput.value = '';
+    }
+
+    function pushItemToCart(cake, weightLabel, unitPrice, cakeMessage) {
+      const existingIndex = cart.findIndex(
+        item => item.cakeId === cake.id && item.weight === weightLabel && item.message === cakeMessage
+      );
+      if (existingIndex > -1) {
+        cart[existingIndex].qty += 1;
+      } else {
+        cart.push({
+          uid: 'ci-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          cakeId: cake.id,
+          name: cake.name,
+          weight: weightLabel,
+          unitPrice,
+          qty: 1,
+          message: cakeMessage
+        });
+      }
+      document.getElementById('whatsapp-ready-banner').style.display = 'none';
+      updateCartUI();
+      showToast(`Added ${cake.name} (${weightLabel}) to cart!`, 'success');
+    }
+
+    function updateCartQty(uid, delta) {
+      const idx = cart.findIndex(i => i.uid === uid);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      document.getElementById('whatsapp-ready-banner').style.display = 'none';
+      updateCartUI();
+    }
+
+    function clearCart() {
+      cart = [];
+      document.getElementById('whatsapp-ready-banner').style.display = 'none';
+      updateCartUI();
+      showToast('Cart cleared.', 'info');
+    }
+
+    function getCartTotals() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
+      const delivery = totalItems > 0 ? Number(appData.settings.deliveryCharge || 0) : 0;
+      const grandTotal = subtotal + delivery;
+      return { totalItems, subtotal, delivery, grandTotal };
+    }
+
+    function updateCartUI() {
+      const { totalItems, subtotal, delivery, grandTotal } = getCartTotals();
+
+      document.getElementById('header-cart-count').textContent = totalItems;
+      document.getElementById('header-cart-total').textContent = `₹${grandTotal}`;
+
+      const floatBar = document.getElementById('floating-cart-bar');
+      if (totalItems > 0) {
+        floatBar.classList.remove('hidden');
+        document.getElementById('float-cart-qty').textContent = `${totalItems}x`;
+        document.getElementById('float-cart-total').textContent = `₹${grandTotal}`;
+      } else {
+        floatBar.classList.add('hidden');
+      }
+
+      const emptyView = document.getElementById('empty-cart-view');
+      const activeView = document.getElementById('active-cart-view');
+      const footerCta = document.getElementById('cart-footer-cta');
+
+      if (totalItems === 0) {
+        emptyView.style.display = 'block';
+        activeView.style.display = 'none';
+        footerCta.style.display = 'none';
+        return;
+      }
+
+      emptyView.style.display = 'none';
+      activeView.style.display = 'block';
+      footerCta.style.display = 'block';
+
+      document.getElementById('cart-items-list').innerHTML = cart.map(item => `
+        <div class="bg-white rounded-2xl p-3.5 border border-amber-200 flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm text-bakery-choco truncate">${escapeHtml(item.name)}</span>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-100 text-bakery-choco flex-shrink-0">${escapeHtml(item.weight)}</span>
+            </div>
+            ${item.message ? `<p class="text-[11px] text-amber-800 mt-0.5 truncate">&#9997; "${escapeHtml(item.message)}"</p>` : ''}
+            <p class="text-xs font-extrabold text-emerald-700 mt-1">₹${item.unitPrice} &times; ${item.qty} = ₹${item.unitPrice * item.qty}</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-bakery-cream border border-amber-300 rounded-xl p-1">
+            <button type="button" onclick="updateCartQty('${item.uid}', -1)" class="w-7 h-7 rounded-lg bg-white hover:bg-amber-100 text-bakery-choco font-extrabold text-sm">&minus;</button>
+            <span class="w-6 text-center text-xs font-extrabold text-bakery-choco">${item.qty}</span>
+            <button type="button" onclick="updateCartQty('${item.uid}', 1)" class="w-7 h-7 rounded-lg bg-bakery-choco text-amber-200 font-extrabold text-sm">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('bill-subtotal').textContent = `₹${subtotal}`;
+      document.getElementById('bill-delivery').textContent = delivery === 0 ? 'FREE' : `₹${delivery}`;
+      document.getElementById('bill-total').textContent = `₹${grandTotal}`;
+    }
+
+    function openCartModal() {
+      updateCartUI();
+      document.getElementById('cart-modal').style.display = 'flex';
+    }
+
+    function closeCartModal() {
+      document.getElementById('cart-modal').style.display = 'none';
+    }
+
+    // =====================================================================
+    // STRICT 10-DIGIT MOBILE NUMBER METER
+    // =====================================================================
+    function handlePhoneMeterInput(inputEl) {
+      const digitsOnly = inputEl.value.replace(/\D/g, '').slice(0, 10);
+      inputEl.value = digitsOnly;
+      const counterEl = document.getElementById('phone-digit-counter');
+      if (counterEl) {
+        counterEl.textContent = `${digitsOnly.length}/10`;
+        if (digitsOnly.length === 10) {
+          counterEl.className = 'text-[11px] font-mono font-extrabold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full';
+        } else {
+          counterEl.className = 'text-[11px] font-mono font-bold text-amber-800/80 bg-amber-100 px-2 py-0.5 rounded-full';
+        }
+      }
+    }
+
+    // =====================================================================
+    // DIRECT WHATSAPP ORDER CONFIRMATION (confirmOrder)
+    // =====================================================================
+    function confirmOrder() {
+      if (cart.length === 0) {
+        showToast('Please add at least one cake first.', 'error');
+        return;
+      }
+
+      const custName = document.getElementById('cust-name').value.trim();
+      const custPhone = document.getElementById('cust-phone').value.replace(/\D/g, '');
+      const custAddress = document.getElementById('cust-address').value.trim();
+      const deliverySlot = document.getElementById('cust-delivery-slot').value.trim() || 'As soon as possible';
+      const generalNote = document.getElementById('cust-cake-note').value.trim();
+
+      if (!custName) {
+        showToast('Please enter your Full Name.', 'error');
+        document.getElementById('cust-name').focus();
+        return;
+      }
+      if (custPhone.length !== 10) {
+        showToast('Please enter a valid 10-digit mobile number (10/10).', 'error');
+        document.getElementById('cust-phone').focus();
+        return;
+      }
+      if (!custAddress) {
+        showToast('Please enter your Kanpur delivery address.', 'error');
+        document.getElementById('cust-address').focus();
+        return;
+      }
+
+      const { subtotal, delivery, grandTotal } = getCartTotals();
+      const orderId = `GJB-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      const itemsLines = cart.map((item, idx) => {
+        const msgTag = item.message ? ` [Cake Text: "${item.message}"]` : '';
+        return `${idx + 1}. *${item.name}* (${item.weight}) x${item.qty} = ₹${item.unitPrice * item.qty}${msgTag}`;
+      }).join('\n');
+
+      const msg =
+        `🎂 *NEW CAKE ORDER — ${(appData.settings.storeName || "Gupta Ji Baker's").toUpperCase()}*\n` +
+        `----------------------------------\n` +
+        `*Order ID:* #${orderId}\n` +
+        `*Customer:* ${custName}\n` +
+        `*Mobile:* ${custPhone}\n` +
+        `*Address:* ${custAddress}\n` +
+        `*Delivery Time:* ${deliverySlot}\n` +
+        `----------------------------------\n` +
+        `*ITEMS ORDERED:*\n${itemsLines}\n` +
+        (generalNote ? `*Note on Cake:* ${generalNote}\n` : '') +
+        `----------------------------------\n` +
+        `*Subtotal:* ₹${subtotal}\n` +
+        `*Delivery:* ${delivery === 0 ? 'FREE' : '₹' + delivery}\n` +
+        `*TOTAL AMOUNT:* ₹${grandTotal}\n` +
+        `----------------------------------\n` +
+        `Please confirm my order!`;
+
+      let rawNumber = (appData.settings.whatsappNumber || '919696359060').replace(/\D/g, '');
+      if (rawNumber.length === 10) {
+        rawNumber = '91' + rawNumber;
+      }
+
+      const whatsappUrl = 'https://api.whatsapp.com/send?phone=' + rawNumber + '&text=' + encodeURIComponent(msg);
+
+      document.getElementById('generated-order-id-label').textContent = `#${orderId}`;
+      const directAnchor = document.getElementById('direct-whatsapp-anchor');
+      directAnchor.href = whatsappUrl;
+      document.getElementById('whatsapp-ready-banner').style.display = 'block';
+
+      window.open(whatsappUrl, '_blank');
+      showToast(`Order #${orderId} ready! Opening WhatsApp...`, 'success');
+    }
+
+    // =====================================================================
+    // OWNER EDIT MODE (PIN: manglamg212@gmail.com)
+    // =====================================================================
+    function openOwnerPinModal() {
+      document.getElementById('owner-pin-input').value = '';
+      document.getElementById('owner-pin-modal').style.display = 'flex';
+      setTimeout(() => document.getElementById('owner-pin-input').focus(), 100);
+    }
+
+    function closeOwnerPinModal() {
+      document.getElementById('owner-pin-modal').style.display = 'none';
+    }
+
+    function verifyOwnerPin() {
+      const entered = document.getElementById('owner-pin-input').value.trim();
+      const validPin = (appData.settings.ownerPin || 'manglamg212@gmail.com').trim();
+      if (entered.toLowerCase() === validPin.toLowerCase()) {
+        closeOwnerPinModal();
+        openOwnerDashboard();
+        showToast('Owner Edit Mode unlocked!', 'success');
+      } else {
+        showToast('Incorrect Owner Password.', 'error');
+      }
+    }
+
+    function openOwnerDashboard() {
+      const s = appData.settings;
+      document.getElementById('admin-whatsapp').value = s.whatsappNumber || '919696359060';
+      document.getElementById('admin-pin').value = s.ownerPin || 'manglamg212@gmail.com';
+      document.getElementById('admin-tagline').value = s.tagline || 'Freshly Baked, Made with Love';
+      document.getElementById('admin-address').value = s.address || 'EWS 265 A Block, Barra 7, Kanpur - 208027';
+      document.getElementById('admin-delivery').value = s.deliveryCharge || 0;
+
+      renderBrandEmblems();
+      renderAdminMenuList();
+      applyNewCakeTemplateDefaults(false);
+      document.getElementById('owner-dashboard-modal').style.display = 'flex';
+    }
+
+    function closeOwnerDashboard() {
+      document.getElementById('owner-dashboard-modal').style.display = 'none';
+      renderMenu();
+    }
+
+    function compressImageToBase64(file, maxWidth, callback) {
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, maxWidth / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL('image/jpeg', 0.84));
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function uploadBrandLogo(input) {
+      const file = input.files?.[0];
+      if (!file) return;
+      compressImageToBase64(file, 360, (base64Url) => {
+        appData.settings.logoDataUrl = base64Url;
+        window.INITIAL_LOGO_DATA = base64Url;
+        saveAppData();
+        renderBrandEmblems();
+        showToast('New logo uploaded! Tap "Download Updated HTML" to save permanently.', 'success');
+      });
+    }
+
+    function updateLogoFromUrl(urlVal) {
+      const clean = (urlVal || '').trim();
+      if (!clean) return;
+      appData.settings.logoDataUrl = clean;
+      window.INITIAL_LOGO_DATA = clean;
+      saveAppData();
+      renderBrandEmblems();
+      showToast('Logo URL updated!', 'success');
+    }
+
+    function resetBrandLogo() {
+      appData.settings.logoDataUrl = DEFAULT_DRIVE_LOGO;
+      window.INITIAL_LOGO_DATA = DEFAULT_DRIVE_LOGO;
+      saveAppData();
+      renderBrandEmblems();
+      showToast('Official Gupta Ji Baker\'s Google Drive logo restored!', 'success');
+    }
+
+    function saveStoreSettings() {
+      const waRaw = document.getElementById('admin-whatsapp').value.replace(/\D/g, '');
+      const pinVal = document.getElementById('admin-pin').value.trim();
+      const taglineVal = document.getElementById('admin-tagline').value.trim();
+      const addressVal = document.getElementById('admin-address').value.trim();
+      const delivVal = Math.max(0, Number(document.getElementById('admin-delivery').value || 0));
+
+      if (waRaw.length >= 10) appData.settings.whatsappNumber = waRaw.length === 10 ? '91' + waRaw : waRaw;
+      if (pinVal) appData.settings.ownerPin = pinVal;
+      if (taglineVal) appData.settings.tagline = taglineVal;
+      if (addressVal) appData.settings.address = addressVal;
+      appData.settings.deliveryCharge = delivVal;
+
+      saveAppData();
+      applySettingsToUI();
+      showToast('Store settings updated!', 'success');
+    }
+
+    // =====================================================================
+    // PRE-FILLED NEW CAKE TEMPLATE IN OWNER EDIT MODE
+    // =====================================================================
+    function applyNewCakeTemplateDefaults(notify) {
+      const cat = document.getElementById('new-cake-category')?.value || 'Standard';
+      const isPrem = cat === 'Premium';
+      document.getElementById('new-cake-500').value = isPrem ? 350 : 250;
+      document.getElementById('new-cake-1kg').value = isPrem ? 700 : 500;
+      document.getElementById('new-cake-desc').value = isPrem
+        ? 'Rich gourmet sponge layered with smooth signature cream and handcrafted chocolate toppings.'
+        : 'Freshly baked soft sponge layered with rich whipped cream and handcrafted toppings.';
+      document.getElementById('new-cake-ingredients').value = isPrem
+        ? '100% Eggless Gourmet Sponge, Whipped Dairy Cream, Rich Cocoa & Berry Filling'
+        : '100% Eggless Sponge, Fresh Dairy Cream, Sugar Syrup, Vanilla Extract';
+      if (notify) showToast('Template fields refilled!', 'info');
+    }
+
+    function onNewTemplateCategoryChange(categoryVal) {
+      const isPrem = categoryVal === 'Premium';
+      document.getElementById('new-cake-500').value = isPrem ? 350 : 250;
+      document.getElementById('new-cake-1kg').value = isPrem ? 700 : 500;
+    }
+
+    function handleNewCakeImageUpload(input) {
+      const file = input.files?.[0];
+      if (!file) return;
+      document.getElementById('new-cake-file-label').textContent = file.name;
+      compressImageToBase64(file, 560, (base64Url) => {
+        pendingNewCakeBase64 = base64Url;
+        showToast('Cake photo attached! Click "+ Add Cake to Menu".', 'success');
+      });
+    }
+
+    function addNewCakeItem() {
+      const name = document.getElementById('new-cake-name').value.trim();
+      const category = document.getElementById('new-cake-category').value;
+      const p500 = Number(document.getElementById('new-cake-500').value);
+      const p1kg = Number(document.getElementById('new-cake-1kg').value);
+      const desc = document.getElementById('new-cake-desc').value.trim() || 'Freshly baked soft sponge layered with rich whipped cream.';
+      const ingredients = document.getElementById('new-cake-ingredients').value.trim() || '100% Eggless Sponge, Fresh Dairy Cream';
+      const urlInput = document.getElementById('new-cake-url').value.trim();
+      const finalImg = pendingNewCakeBase64 || urlInput || '';
+
+      if (!name || p500 <= 0 || p1kg <= 0) {
+        showToast('Please enter Cake Name and valid prices.', 'error');
+        return;
+      }
+
+      appData.menu.push({
+        id: 'cake-' + Date.now(),
+        name,
+        category,
+        description: desc,
+        ingredients,
+        imageUrl: finalImg,
+        price500g: p500,
+        price1kg: p1kg,
+        inStock: true,
+        badge: category === 'Premium' ? 'Premium' : 'Fresh',
+        iconType: category === 'Premium' ? 'redvelvet' : 'pineapple'
+      });
+
+      document.getElementById('new-cake-name').value = '';
+      document.getElementById('new-cake-url').value = '';
+      document.getElementById('new-cake-file').value = '';
+      document.getElementById('new-cake-file-label').textContent = 'Choose Photo from Phone Gallery';
+      pendingNewCakeBase64 = '';
+      applyNewCakeTemplateDefaults(false);
+
+      saveAppData();
+      applySettingsToUI();
+      renderAdminMenuList();
+      renderMenu();
+      showToast(`${name} added to menu!`, 'success');
+    }
+
+    function renderAdminMenuList() {
+      const list = document.getElementById('admin-menu-list');
+      list.innerHTML = appData.menu.map(cake => `
+        <div class="bg-bakery-cream rounded-2xl p-3.5 border border-amber-200 flex flex-col gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-14 h-14 rounded-xl bg-white overflow-hidden border border-amber-200 flex-shrink-0">
+                ${renderCakePhotoHtml(cake, 'w-full h-full object-cover')}
+              </div>
+              <div class="min-w-0 flex-1 space-y-1">
+                <input type="text" value="${escapeHtml(cake.name)}" onchange="updateCakeField('${cake.id}', 'name', this.value)" class="w-full px-2.5 py-1 rounded-lg bg-white border border-amber-300 font-bold text-xs sm:text-sm text-bakery-choco" />
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] font-bold text-amber-900/75">${cake.category}</span>
+                  <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-200 hover:bg-amber-300 text-bakery-choco text-[11px] font-extrabold cursor-pointer">
+                    &#128247; Change Photo
+                    <input type="file" accept="image/*" onchange="replaceExistingCakePhoto('${cake.id}', this)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center gap-1 bg-white px-2.5 py-1.5 rounded-xl border border-amber-200">
+                <span class="text-[11px] font-bold text-amber-800">500g ₹</span>
+                <input type="number" value="${cake.price500g}" onchange="updateCakeField('${cake.id}', 'price500g', Number(this.value))" class="w-14 text-xs font-extrabold text-bakery-choco focus:outline-none" />
+              </div>
+              <div class="flex items-center gap-1 bg-white px-2.5 py-1.5 rounded-xl border border-amber-200">
+                <span class="text-[11px] font-bold text-amber-800">1kg ₹</span>
+                <input type="number" value="${cake.price1kg}" onchange="updateCakeField('${cake.id}', 'price1kg', Number(this.value))" class="w-16 text-xs font-extrabold text-bakery-choco focus:outline-none" />
+              </div>
+              <button type="button" onclick="toggleCakeStock('${cake.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${cake.inStock ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                ${cake.inStock ? 'In Stock' : 'Sold Out'}
+              </button>
+              <button type="button" onclick="deleteCakeItem('${cake.id}')" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs">
+                &#128465;
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function replaceExistingCakePhoto(cakeId, input) {
+      const file = input.files?.[0];
+      if (!file) return;
+      compressImageToBase64(file, 560, (base64Url) => {
+        updateCakeField(cakeId, 'imageUrl', base64Url);
+        renderAdminMenuList();
+        showToast('Cake photo updated! Tap "Download Updated HTML" to save permanently.', 'success');
+      });
+    }
+
+    function updateCakeField(cakeId, field, value) {
+      const cake = appData.menu.find(c => c.id === cakeId);
+      if (!cake) return;
+      cake[field] = value;
+      saveAppData();
+      applySettingsToUI();
+      renderMenu();
+    }
+
+    function toggleCakeStock(cakeId) {
+      const cake = appData.menu.find(c => c.id === cakeId);
+      if (!cake) return;
+      cake.inStock = !cake.inStock;
+      saveAppData();
+      renderAdminMenuList();
+      renderMenu();
+    }
+
+    function deleteCakeItem(cakeId) {
+      appData.menu = appData.menu.filter(c => c.id !== cakeId);
+      saveAppData();
+      applySettingsToUI();
+      renderAdminMenuList();
+      renderMenu();
+      showToast('Cake removed from menu.', 'info');
+    }
+
+    function resetToDefaultData() {
+      appData = buildDefaultAppData();
+      saveAppData();
+      renderBrandEmblems();
+      applySettingsToUI();
+      renderAdminMenuList();
+      renderMenu();
+      showToast('Menu reset to default.', 'success');
+    }
+
+    function downloadUpdatedHtmlFile() {
+      try {
+        saveAppData();
+
+        const currentLogo = (appData.settings.logoDataUrl || window.INITIAL_LOGO_DATA || DEFAULT_DRIVE_LOGO).trim();
+        const exportedSettings = Object.assign({}, appData.settings);
+        delete exportedSettings.logoDataUrl;
+
+        const docClone = document.documentElement.cloneNode(true);
+
+        ['owner-dashboard-modal', 'owner-pin-modal', 'cake-detail-modal', 'cart-modal', 'whatsapp-ready-banner'].forEach(id => {
+          const el = docClone.querySelector('#' + id);
+          if (el) el.style.display = 'none';
+        });
+
+        const toastContainer = docClone.querySelector('#toast-container');
+        if (toastContainer) toastContainer.innerHTML = '';
+
+        const cakeGrid = docClone.querySelector('#unified-cake-grid');
+        if (cakeGrid) cakeGrid.innerHTML = '';
+
+        docClone.querySelectorAll('.brand-emblem-slot').forEach(slot => {
+          if (currentLogo) {
+            slot.innerHTML = `<img src="${currentLogo}" alt="Gupta Ji Baker's Logo" draggable="false" onerror="handleLogoLoadError(this)" class="w-full h-full object-cover rounded-full pointer-events-none" />`;
+          } else {
+            slot.innerHTML = getOfflineMonogramSVG();
+          }
+        });
+
+        const safeJson = (val) => JSON.stringify(val).replace(/<\/script>/gi, '<\\/script>');
+        const configScript = docClone.querySelector('#bakery-default-config');
+        if (configScript) {
+          configScript.textContent =
+            `\n    window.INITIAL_LOGO_DATA = ${safeJson(currentLogo)};\n` +
+            `    window.LOGO_FALLBACK_URL = ${safeJson(DRIVE_THUMBNAIL_FALLBACK)};\n` +
+            `    window.INITIAL_CAKES = ${safeJson(appData.menu)};\n` +
+            `    window.BAKERY_INITIAL_SETTINGS = ${safeJson(exportedSettings)};\n  `;
+        }
+
+        const fullHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'index.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        showToast('Updated index.html downloaded with your logo & photos embedded!', 'success');
+      } catch (err) {
+        showToast('Could not export HTML file: ' + (err?.message || 'Error'), 'error');
+      }
+    }
+
+    // =====================================================================
+    // UTILITIES
+    // =====================================================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'success' ? 'bg-emerald-800 border-emerald-400 text-white'
+               : type === 'error' ? 'bg-rose-800 border-rose-400 text-white'
+               : 'bg-bakery-choco border-bakery-gold text-amber-100';
+      toast.className = `px-4 py-2.5 rounded-2xl border shadow-xl text-xs font-bold flex items-center gap-2 transition-all duration-300 ${bg}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
